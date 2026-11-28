@@ -3,11 +3,26 @@
   "name": "io.citetools/citetools",
   "description": "Format a citation, check references against published records and find a DOI.",
   "title": "CiteTools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://citetools.io/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/GetCopy/citetools-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://citetools.io/tools/mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "citetools-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }
