@@ -1,0 +1,134 @@
+{
+  "author": "CiteTools",
+  "authorUrl": "https://citetools.io",
+  "cloudEndpoint": "https://citetools.io/mcp",
+  "description": "Format a citation, check references against published records and find a DOI.",
+  "homepage": "https://citetools.io/tools/mcp",
+  "identifier": "getcopy-citetools-mcp",
+  "name": "CiteTools",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "citations",
+    "bibliography",
+    "reference-checker",
+    "doi",
+    "crossref",
+    "pubmed",
+    "apa",
+    "mla"
+  ],
+  "tools": [
+    {
+      "name": "format_citation",
+      "title": "Format a citation",
+      "description": "Format one source (a DOI, ISBN, PubMed ID, web address or pasted reference) in a citation style. The answer says whether a published record confirmed it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "description": "A DOI, ISBN, PubMed ID, web address or pasted reference.",
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 1500
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "apa",
+              "mla",
+              "chicago",
+              "harvard",
+              "ieee",
+              "vancouver",
+              "ama",
+              "acs",
+              "cse",
+              "asa",
+              "apsa",
+              "oscola"
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "style"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Format a citation",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "check_references",
+      "title": "Check references",
+      "description": "Check up to 15 references against Crossref, PubMed, DataCite, DBLP, and OpenAlex. The answer labels each reference verified, not found, mismatch, or unparseable. It lists what differs from the matched record and marks a retracted work.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "references": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 1500
+            },
+            "description": "One pasted reference or identifier for each item."
+          }
+        },
+        "required": [
+          "references"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Check references",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "find_doi",
+      "title": "Find a DOI",
+      "description": "Find the registered DOI of one pasted reference. The answer gives a DOI only when its record is the pasted work.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "description": "One pasted reference.",
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 1500
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Find a DOI",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "version": "1.0.0",
+  "icon": "https://citetools.io/logo.png"
+}

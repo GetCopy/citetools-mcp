@@ -1,0 +1,12 @@
+{
+  "name": "citetools-mcp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Format a citation, check references against published records and find a DOI.",
+  "homepage": "https://citetools.io/tools/mcp",
+  "author": {
+    "name": "CiteTools",
+    "url": "https://citetools.io"
+  },
+  "keywords": ["citations", "bibliography", "reference-checker", "doi", "crossref", "pubmed", "apa", "mla"]
+}
