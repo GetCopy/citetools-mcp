@@ -1,12 +1,29 @@
 {
   "name": "citetools-mcp",
-  "private": true,
   "version": "1.0.0",
   "description": "Format a citation, check references against published records and find a DOI.",
+  "type": "module",
+  "bin": {
+    "citetools-mcp": "bin/citetools-mcp.js"
+  },
+  "files": ["bin", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
   "homepage": "https://citetools.io/tools/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GetCopy/citetools-mcp.git"
+  },
+  "bugs": "https://citetools.io/contact",
+  "license": "MIT",
   "author": {
     "name": "CiteTools",
     "url": "https://citetools.io"
   },
-  "keywords": ["citations", "bibliography", "reference-checker", "doi", "crossref", "pubmed", "apa", "mla"]
+  "mcpName": "io.citetools/citetools",
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "citations", "bibliography", "reference-checker", "doi", "crossref", "pubmed", "apa", "mla"]
 }

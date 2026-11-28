@@ -7,7 +7,7 @@ CiteTools is a free citation generator and reference checker. Its MCP server let
 - Official MCP Registry: `io.citetools/citetools`
 - Install page: https://citetools.io/tools/mcp
 
-This repository holds the listing files and the install steps. The server runs at the address above, and its source is not public.
+This repository holds the listing files, the install steps and `citetools-mcp`, a small package that runs the server over stdio for assistants that start a local command. The package forwards each message to the address above. The server's own source is not public.
 
 ## Tools
 
@@ -60,6 +60,16 @@ Create `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` to use the se
 ```json
 {"mcpServers":{"citetools":{"url":"https://citetools.io/mcp"}}}
 ```
+
+### A local stdio command
+
+For an assistant that starts MCP servers as a local command, use the npm package. It needs Node.js 18 or later.
+
+```json
+{"mcpServers":{"citetools":{"command":"npx","args":["-y","citetools-mcp"]}}}
+```
+
+The package keeps no data and sends each message to `https://citetools.io/mcp`.
 
 ### Another assistant
 
